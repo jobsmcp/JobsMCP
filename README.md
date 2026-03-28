@@ -1,4 +1,4 @@
-# uk-jobs-mcp
+# jobsmcp
 
 **The standard MCP interface for UK recruitment data.**
 
@@ -30,7 +30,7 @@ If you've ever sworn at a job board's profile page, this is for you.
 
 ## What this is
 
-`uk-jobs-mcp` defines a standard interface for UK recruitment data exchange. Any AI assistant that supports MCP can connect to it and immediately:
+`jobsmcp` defines a standard interface for UK recruitment data exchange. Any AI assistant that supports MCP can connect to it and immediately:
 
 - Search UK job listings with rich filters
 - Retrieve structured job records
@@ -103,9 +103,9 @@ Once running locally, add to `~/Library/Application Support/Claude/claude_deskto
 ```json
 {
   "mcpServers": {
-    "uk-jobs": {
+    "jobsmcp": {
       "command": "npx",
-      "args": ["-y", "uk-jobs-mcp"]
+      "args": ["-y", "jobsmcp"]
     }
   }
 }
@@ -129,7 +129,7 @@ Protected tools use OAuth 2.1 with PKCE. When an unauthenticated request reaches
 
 ```http
 HTTP/1.1 401 Unauthorized
-WWW-Authenticate: Bearer realm="uk-jobs-mcp",
+WWW-Authenticate: Bearer realm="jobsmcp",
   resource_metadata="https://your-domain.com/.well-known/oauth-protected-resource"
 ```
 
@@ -159,7 +159,7 @@ The schema in `src/types.ts` is the canonical field definition. Contributions to
 
 ---
 
-## Built with uk-jobs-mcp?
+## Built with jobsmcp?
 
 If you've implemented this standard on your platform, or built something using it, open a PR to add yourself here.
 
