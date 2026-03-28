@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 // ─────────────────────────────────────────────────────────────
 // UK Jobs MCP — Server Entry Point
 //
@@ -19,7 +20,7 @@ import { registerPublicTools }    from "./tools/public.js";
 import { registerCandidateTools } from "./tools/candidate.js";
 import { registerRecruiterTools } from "./tools/recruiter.js";
 
-const BASE_URL = process.env.BASE_URL ?? "https://mcp.careersai.co.uk";
+const BASE_URL = process.env.BASE_URL ?? "https://jobsmcp.site";
 const PORT     = parseInt(process.env.PORT ?? "3000", 10);
 
 // ── MCP Server ────────────────────────────────────────────────
@@ -89,7 +90,7 @@ const httpServer = http.createServer(async (req, res) => {
       version:     "1.0.0",
       description: "The standard MCP interface for UK recruitment data — jobs, market intelligence, and candidate availability.",
       vendor:      "CareersAI",
-      homepage:    "https://github.com/careersai/uk-jobs-mcp",
+      homepage:    "https://github.com/mccaigs/uk-jobs-mcp",
       endpoint:    `${BASE_URL}/mcp`,
       regions:     ["GB"],
       categories:  ["recruitment", "jobs", "careers", "hr"],

@@ -76,7 +76,7 @@ export async function extractAuth(
     return null;
   }
 
-  if (!ctx.scopes.includes(requiredScope) && !ctx.scopes.includes(SCOPES.PUBLIC)) {
+  if (!ctx.scopes.includes(requiredScope)) {
     res.writeHead(403, { "Content-Type": "application/json" });
     res.end(JSON.stringify({
       error:   "insufficient_scope",

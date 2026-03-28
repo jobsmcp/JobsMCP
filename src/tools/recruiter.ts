@@ -175,23 +175,31 @@ export function registerRecruiterTools(server: McpServer) {
 }
 
 // ─────────────────────────────────────────────────────────────
-// Data stubs — wire to your job and candidate data sources.
-// Auth context (recruiterId) comes from the verified token.
+// Data stubs — replace with your actual data source queries.
+// See IMPLEMENTING.md for guidance on wiring these to your
+// own jobs and candidate database, API, or data store.
 // ─────────────────────────────────────────────────────────────
 
 async function postJob(
   args: any
 ): Promise<{ jobId: string; status: string }> {
+  // Wire this to your own data source.
+  // Create a new job listing in your jobs store using the fields in `args`.
+  // The recruiter ID comes from the verified auth token.
+  // Return the created job ID and status.
+  // See IMPLEMENTING.md for implementation guidance.
   void args;
-  // TODO: insert into your jobs data store
   return { jobId: "", status: "created" };
 }
 
 async function searchAvailableCandidates(
   args: any
 ): Promise<{ total: number; candidates: Partial<import("../types.js").CandidateAvailability>[] }> {
+  // Wire this to your own data source.
+  // Query your candidate store for candidates who have made their availability
+  // public and match the filters in `args`. Return only anonymised availability
+  // data shaped to CandidateAvailability in src/types.ts — no names, no contact details.
+  // See IMPLEMENTING.md for implementation guidance.
   void args;
-  // TODO: query candidateProfiles where availability is not null
-  // Return only anonymised availability data — no names, no contact details
   return { total: 0, candidates: [] };
 }

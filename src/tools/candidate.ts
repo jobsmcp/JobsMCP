@@ -87,16 +87,20 @@ export function registerCandidateTools(server: McpServer) {
 }
 
 // ─────────────────────────────────────────────────────────────
-// Data stubs — wire to your candidate data source.
-// For CareersAI these query Convex candidateProfiles.
-// Auth context (candidateId) comes from the verified token.
+// Data stubs — replace with your actual data source queries.
+// See IMPLEMENTING.md for guidance on wiring these to your
+// own candidate database, API, or data store.
 // ─────────────────────────────────────────────────────────────
 
 async function getCandidateAvailability(
   fields: string[]
 ): Promise<Partial<CandidateAvailability>> {
+  // Wire this to your own data source.
+  // Fetch the authenticated candidate's availability record from your
+  // candidate store. The candidate ID comes from the verified auth token.
+  // Return a CandidateAvailability record shaped to the type in src/types.ts.
+  // See IMPLEMENTING.md for implementation guidance.
   void fields;
-  // TODO: fetch from candidateProfiles using userId from auth token
   return {};
 }
 
@@ -104,7 +108,11 @@ async function updateAvailability(args: {
   availability:   string;
   availableFrom?: string;
 }): Promise<{ success: boolean; availability: string }> {
+  // Wire this to your own data source.
+  // Update the authenticated candidate's availability status in your
+  // candidate store. The candidate ID comes from the verified auth token.
+  // Return success status and the updated availability value.
+  // See IMPLEMENTING.md for implementation guidance.
   void args;
-  // TODO: update candidateProfiles in your data store
   return { success: false, availability: args.availability };
 }

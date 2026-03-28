@@ -229,31 +229,43 @@ export function registerPublicTools(server: McpServer) {
 
 // ─────────────────────────────────────────────────────────────
 // Data stubs — replace with your actual data source queries.
-// For CareersAI/RecruitersAI these wire to Convex HTTP actions.
-// For a third-party implementing this standard, they wire to
-// their own data store.
+// See IMPLEMENTING.md for guidance on wiring these to your
+// own jobs database, API, or data store.
 // ─────────────────────────────────────────────────────────────
 
 async function searchJobs(args: any): Promise<{ total: number; jobs: Job[] }> {
+  // Wire this to your own data source.
+  // Query your jobs store using the filters in `args` and return
+  // matching Job records shaped to the type in src/types.ts.
+  // See IMPLEMENTING.md for implementation guidance.
   void args;
-  // TODO: query your jobs data source
   return { total: 0, jobs: [] };
 }
 
 async function getJobById(jobId: string): Promise<Job | null> {
+  // Wire this to your own data source.
+  // Fetch a single job by ID and return it shaped to the Job type
+  // in src/types.ts, or null if not found.
+  // See IMPLEMENTING.md for implementation guidance.
   void jobId;
-  // TODO: fetch single job by ID
   return null;
 }
 
 async function getMarketRates(args: any): Promise<MarketDataPoint[]> {
+  // Wire this to your own data source.
+  // Aggregate salary and day rate data from your jobs store by role,
+  // region, and seniority. Return MarketDataPoint records shaped to
+  // the type in src/types.ts.
+  // See IMPLEMENTING.md for implementation guidance.
   void args;
-  // TODO: aggregate from jobs data — avg/median rates and salaries
   return [];
 }
 
 async function getSkillsDemand(args: any): Promise<SkillDemandPoint[]> {
+  // Wire this to your own data source.
+  // Aggregate skill frequency and trends from your jobs store.
+  // Return SkillDemandPoint records shaped to the type in src/types.ts.
+  // See IMPLEMENTING.md for implementation guidance.
   void args;
-  // TODO: aggregate skill frequency from jobs data
   return [];
 }
